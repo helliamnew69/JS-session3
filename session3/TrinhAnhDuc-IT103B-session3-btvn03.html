@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Xu ly gia han muon sach</title>
+</head>
+<body>
+<script>
+    // Bien thong ke ca lam viec
+    let soLanThanhCong = 0;
+    let soLanThatBai = 0;
+
+    // Vong lap chinh - chuong trinh chay lien tuc
+    while (true) {
+        let tiepTuc = prompt("Co yeu cau gia han moi khong? (co/khong)");
+
+        // Kiem tra nhap sai
+        if (tiepTuc !== "co" && tiepTuc !== "khong") {
+            alert("Lua chon khong hop le, vui long nhap 'co' hoac 'khong'");
+            continue;
+        }
+
+        // Neu khong co yeu cau moi thi dung chuong trinh
+        if (tiepTuc === "khong") {
+            break;
+        }
+
+        // Nhap thong tin yeu cau gia han
+        let tenBanDoc = prompt("Nhap ten ban doc:");
+        let tenSach = prompt("Nhap ten sach:");
+
+        let soNgayDaMuon;
+        let soNgayGiaHan;
+
+        // Kiem tra so ngay da muon hop le
+        do {
+            soNgayDaMuon = parseInt(prompt("Nhap so ngay da muon hien tai (>= 1):"));
+        } while (isNaN(soNgayDaMuon) || soNgayDaMuon < 1);
+
+        // Kiem tra so ngay muon gia han hop le
+        do {
+            soNgayGiaHan = parseInt(prompt("Nhap so ngay muon gia han them (>= 1):"));
+        } while (isNaN(soNgayGiaHan) || soNgayGiaHan < 1);
+
+        let tongSoNgay = soNgayDaMuon + soNgayGiaHan;
+
+        // Xu ly theo thu tu uu tien
+        if (tongSoNgay > 60) {
+            alert(
+                "Ban doc: " + tenBanDoc +
+                "\nSach: " + tenSach +
+                "\nKhong duoc gia han: Tong thoi gian vuot qua 60 ngay toi da"
+            );
+            soLanThatBai++;
+        } 
+        else if (soNgayDaMuon > 45) {
+            alert(
+                "Ban doc: " + tenBanDoc +
+                "\nSach: " + tenSach +
+                "\nKhong duoc gia han: Da muon qua lau (>45 ngay)"
+            );
+            soLanThatBai++;
+        } 
+        else if (tongSoNgay <= 30) {
+            alert(
+                "Ban doc: " + tenBanDoc +
+                "\nSach: " + tenSach +
+                "\nGia han thanh cong"
+            );
+            soLanThanhCong++;
+        } 
+        else {
+            // Truong hop khong nam trong dieu kien gia han binh thuong
+            alert(
+                "Ban doc: " + tenBanDoc +
+                "\nSach: " + tenSach +
+                "\nKhong duoc gia han theo quy dinh"
+            );
+            soLanThatBai++;
+        }
+    }
+
+    // In thong ke cuoi ca lam viec
+    alert(
+        "Thong ke ca lam viec:\n" +
+        "So lan gia han thanh cong: " + soLanThanhCong + "\n" +
+        "So lan gia han khong thanh cong: " + soLanThatBai
+    );
+
+    console.log("Gia han thanh cong:", soLanThanhCong);
+    console.log("Gia han khong thanh cong:", soLanThatBai);
+</script>
+</body>
+</html>

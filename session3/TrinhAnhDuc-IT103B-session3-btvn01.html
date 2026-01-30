@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quan ly thong tin sach</title>
+</head>
+<body>
+<script>
+    
+    let tenSach = prompt("Nhap ten sach:");
+    let tacGia = prompt("Nhap ten tac gia:");
+    let namXuatBan = parseInt(prompt("Nhap nam xuat ban:"));
+
+    
+    let namHienTai = new Date().getFullYear();
+
+    
+    if (namXuatBan === namHienTai) {
+        alert("Day la sach moi!");
+    } else if (namHienTai - namXuatBan <= 5) {
+        alert("Sach kha moi");
+    } else {
+        alert("Sach da cu");
+    }
+
+    
+    console.log("Ten sach: " + tenSach);
+    console.log("Tac gia: " + tacGia);
+    console.log("Nam xuat ban: " + namXuatBan);
+</script>
+</body>
+</html>

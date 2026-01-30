@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Dat muon truoc sach</title>
+</head>
+<body>
+<script>
+    // Bien thong ke ca lam viec
+    let tongYeuCau = 0;
+    let soThanhCong = 0;
+    let soTuChoi = 0;
+    let soChoXetDuyet = 0;
+
+    // Vong lap chinh
+    while (true) {
+        let tiepTuc = prompt("Co yeu cau dat muon truoc moi khong? (co/khong)");
+
+        if (tiepTuc !== "co" && tiepTuc !== "khong") {
+            alert("Vui long nhap 'co' hoac 'khong'");
+            continue;
+        }
+
+        // Ket thuc ca lam viec
+        if (tiepTuc === "khong") {
+            break;
+        }
+
+        // Tang tong so yeu cau
+        tongYeuCau++;
+
+        // Nhap thong tin yeu cau
+        let tenBanDoc = prompt("Nhap ten ban doc:");
+        let maSach = prompt("Nhap ma sach muon dat truoc:");
+        let tenSach = prompt("Nhap ten sach (tham khao):");
+
+        let soNgayCho;
+        do {
+            soNgayCho = parseInt(prompt("Nhap so ngay du kien cho (>= 1):"));
+        } while (isNaN(soNgayCho) || soNgayCho < 1);
+
+        let uuTien;
+        do {
+            uuTien = parseInt(prompt(
+                "Nhap muc uu tien:\n" +
+                "1 - Sinh vien binh thuong\n" +
+                "2 - Giang vien / Nghien cuu sinh\n" +
+                "3 - Nhan vien thu vien / Dac cach"
+            ));
+        } while (uuTien !== 1 && uuTien !== 2 && uuTien !== 3);
+
+        // Xu ly theo THU TU UU TIEN
+        if (soNgayCho > 45) {
+            // Truong hop 1
+            soTuChoi++;
+            console.log("Tu choi: Thoi gian cho qua lau (>45 ngay)");
+        }
+        else if (uuTien === 3) {
+            // Truong hop 2
+            soThanhCong++;
+            console.log("Dat truoc thanh cong - Uu tien dac cach cao nhat");
+        }
+        else if (uuTien === 2 && soNgayCho <= 30) {
+            // Truong hop 3
+            soThanhCong++;
+            console.log("Dat truoc thanh cong - Uu tien giang vien/nghien cuu");
+        }
+        else if (uuTien === 1 && soNgayCho <= 21) {
+            // Truong hop 4
+            soThanhCong++;
+            console.log("Dat truoc thanh cong");
+        }
+        else {
+            // Truong hop 5
+            soChoXetDuyet++;
+            console.log("Dat truoc tam thoi - Cho xet duyet them");
+        }
+    }
+
+    // Bao cao ket thuc ca lam viec
+    console.log("=== BAO CAO CA LAM VIEC ===");
+    console.log("Tong so yeu cau da xu ly:", tongYeuCau);
+    console.log("So yeu cau dat thanh cong:", soThanhCong);
+    console.log("So yeu cau bi tu choi:", soTuChoi);
+    console.log("So yeu cau cho xet duyet:", soChoXetDuyet);
+
+    alert(
+        "=== BAO CAO CA LAM VIEC ===\n" +
+        "Tong so yeu cau: " + tongYeuCau + "\n" +
+        "Dat thanh cong: " + soThanhCong + "\n" +
+        "Bi tu choi: " + soTuChoi + "\n" +
+        "Cho xet duyet: " + soChoXetDuyet
+    );
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Xu ly khieu nai va phan hoi</title>
+</head>
+<body>
+<script>
+    // Bien thong ke ca lam viec
+    let tongPhanHoi = 0;
+    let khieuNaiNghiemTrong = 0;
+    let khieuNaiTrungBinh = 0;
+    let khieuNaiNhe = 0;
+    let deXuatCaiThien = 0;
+    let phanHoiTichCuc = 0;
+
+    // Vong lap chinh
+    while (true) {
+        let tiepTuc = prompt("Co khieu nai/phan hoi moi tu ban doc khong? (co/khong)");
+
+        if (tiepTuc !== "co" && tiepTuc !== "khong") {
+            alert("Vui long nhap 'co' hoac 'khong'");
+            continue;
+        }
+
+        // Ket thuc ca
+        if (tiepTuc === "khong") {
+            break;
+        }
+
+        // Tang tong so phan hoi
+        tongPhanHoi++;
+
+        // Nhap thong tin ban doc
+        let tenBanDoc;
+        do {
+            tenBanDoc = prompt("Nhap ten ban doc (khong duoc de trong):");
+        } while (!tenBanDoc);
+
+        let maThe = prompt("Nhap ma the ban doc (co the de trong):");
+
+        let loai;
+        do {
+            loai = parseInt(prompt(
+                "Nhap loai phan hoi:\n" +
+                "1 - Phan nan / Khieu nai\n" +
+                "2 - De xuat cai thien\n" +
+                "3 - Phan hoi tich cuc / Khen ngoi"
+            ));
+        } while (loai !== 1 && loai !== 2 && loai !== 3);
+
+        let mucDo = null;
+        if (loai === 1) {
+            do {
+                mucDo = parseInt(prompt(
+                    "Nhap muc do nghiem trong:\n" +
+                    "1 - Nhe\n" +
+                    "2 - Trung binh\n" +
+                    "3 - Nghiem trong"
+                ));
+            } while (mucDo !== 1 && mucDo !== 2 && mucDo !== 3);
+        }
+
+        let noiDung = prompt("Nhap noi dung ngan gon (tham khao):");
+
+        // Xu ly theo thu tu uu tien
+        if (loai === 1 && mucDo === 3) {
+            khieuNaiNghiemTrong++;
+            console.log("→ Chuyen ngay lanh dao - Khieu nai nghiem trong");
+        }
+        else if (loai === 1 && mucDo === 2) {
+            khieuNaiTrungBinh++;
+            console.log("→ Ghi nhan, se xu ly trong ngay - Khieu nai trung binh");
+        }
+        else if (loai === 1 && mucDo === 1) {
+            khieuNaiNhe++;
+            console.log("→ Xu ly ngay tai quay - Khieu nai nhe");
+        }
+        else if (loai === 2) {
+            deXuatCaiThien++;
+            console.log("→ Cam on! De xuat da duoc ghi nhan");
+        }
+        else if (loai === 3) {
+            phanHoiTichCuc++;
+            console.log("→ Cam on ban da phan hoi tich cuc!");
+        }
+    }
+
+    // Bao cao ket thuc ca
+    console.log("=== BAO CAO CA LAM VIEC ===");
+    console.log("Tong so phan hoi/kieu nai:", tongPhanHoi);
+    console.log("Khieu nai nghiem trong:", khieuNaiNghiemTrong);
+    console.log("Khieu nai trung binh:", khieuNaiTrungBinh);
+    console.log("Khieu nai nhe:", khieuNaiNhe);
+    console.log("De xuat cai thien:", deXuatCaiThien);
+    console.log("Phan hoi tich cuc:", phanHoiTichCuc);
+
+    alert(
+        "=== BAO CAO CA LAM VIEC ===\n" +
+        "Tong so phan hoi: " + tongPhanHoi + "\n" +
+        "Khieu nai nghiem trong: " + khieuNaiNghiemTrong + "\n" +
+        "Khieu nai trung binh: " + khieuNaiTrungBinh + "\n" +
+        "Khieu nai nhe: " + khieuNaiNhe + "\n" +
+        "De xuat cai thien: " + deXuatCaiThien + "\n" +
+        "Phan hoi tich cuc: " + phanHoiTichCuc
+    );
+</script>
+</body>
+</html>

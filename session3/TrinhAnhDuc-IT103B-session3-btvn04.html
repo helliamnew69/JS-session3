@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kiem ke sach thu vien</title>
+</head>
+<body>
+<script>
+    // Bien thong ke
+    let tongSoSach = 0;
+    let soSachMat = 0;
+    let soSachHet = 0;
+    let soSachTonNhieu = 0;
+    let soSachTonBinhThuong = 0;
+
+    // Vong lap chinh
+    while (true) {
+        let tiepTuc = prompt("Tiep tuc kiem ke sach tiep theo? (co/khong)");
+
+        // Kiem tra lua chon
+        if (tiepTuc !== "co" && tiepTuc !== "khong") {
+            alert("Vui long nhap 'co' hoac 'khong'");
+            continue;
+        }
+
+        // Neu ket thuc phien kiem ke
+        if (tiepTuc === "khong") {
+            break;
+        }
+
+        // Nhap thong tin sach
+        let maSach;
+        do {
+            maSach = prompt("Nhap ma sach (khong duoc de trong):");
+        } while (!maSach);
+
+        let tenSach = prompt("Nhap ten sach:");
+
+        let soLuong;
+        do {
+            soLuong = parseInt(prompt("Nhap so luong thuc te trong kho (>= 0):"));
+        } while (isNaN(soLuong) || soLuong < 0);
+
+        let tinhTrang;
+        do {
+            tinhTrang = parseInt(prompt(
+                "Nhap tinh trang sach:\n" +
+                "1 - Binh thuong (co the cho muon)\n" +
+                "2 - Mat"
+            ));
+        } while (tinhTrang !== 1 && tinhTrang !== 2);
+
+        // Tang tong so sach da kiem ke
+        tongSoSach++;
+
+        // Xu ly theo thu tu uu tien
+        if (tinhTrang === 2) {
+            // Sach mat
+            soSachMat++;
+            alert("Sach: " + tenSach + " - PHAN LOAI: Sach mat");
+        }
+        else if (tinhTrang === 1 && soLuong === 0) {
+            // Sach het
+            soSachHet++;
+            alert("Sach: " + tenSach + " - PHAN LOAI: Sach het hang");
+        }
+        else if (tinhTrang === 1 && soLuong >= 10) {
+            // Ton kho nhieu
+            soSachTonNhieu++;
+            alert("Sach: " + tenSach + " - PHAN LOAI: Ton kho nhieu");
+        }
+        else if (tinhTrang === 1 && soLuong >= 1 && soLuong <= 9) {
+            // Ton kho binh thuong
+            soSachTonBinhThuong++;
+            alert("Sach: " + tenSach + " - PHAN LOAI: Ton kho binh thuong");
+        }
+    }
+
+    // Bao cao cuoi phien kiem ke
+    alert(
+        "=== BAO CAO KIEM KE ===\n" +
+        "Tong so sach da kiem ke: " + tongSoSach + " cuon\n" +
+        "So sach mat: " + soSachMat + " cuon\n" +
+        "So sach het hang: " + soSachHet + " cuon"
+    );
+
+    console.log("Tong sach:", tongSoSach);
+    console.log("Sach mat:", soSachMat);
+    console.log("Sach het hang:", soSachHet);
+    console.log("Sach ton nhieu:", soSachTonNhieu);
+    console.log("Sach ton binh thuong:", soSachTonBinhThuong);
+</script>
+</body>
+</html>

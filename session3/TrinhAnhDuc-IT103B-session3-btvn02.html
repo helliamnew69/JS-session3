@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kiem tra sach tra qua han</title>
+</head>
+<body>
+<script>
+    // Hoi so luot tra sach trong ngay
+    let soLuotTra = parseInt(prompt("Hom nay co bao nhieu luot tra sach?"));
+
+    // Bien thong ke
+    let tongLuotTra = 0;
+    let soLuotTraMuon = 0;
+
+    // Vong lap nhap thong tin tung luot tra
+    for (let i = 1; i <= soLuotTra; i++) {
+        alert("Nhap thong tin luot tra thu " + i);
+
+        // Nhap thong tin co ban
+        let tenNguoiTra = prompt("Nhap ten nguoi tra:");
+        let tenSach = prompt("Nhap ten sach:");
+
+        let soNgayMuon;
+
+        // Kiem tra so ngay muon hop le
+        do {
+            soNgayMuon = parseInt(prompt("Nhap so ngay da muon (>= 1):"));
+        } while (isNaN(soNgayMuon) || soNgayMuon < 1);
+
+        // Xu ly tinh trang tra sach
+        if (soNgayMuon <= 14) {
+            alert("Sach: " + tenSach + "\nNguoi tra: " + tenNguoiTra + "\nTrang thai: Tra dung han");
+        } else if (soNgayMuon >= 15 && soNgayMuon <= 21) {
+            alert("Sach: " + tenSach + "\nNguoi tra: " + tenNguoiTra +
+                  "\nTrang thai: Tra muon nhe\nHinh thuc: Phat nhac nho");
+            soLuotTraMuon++;
+        } else {
+            alert("Sach: " + tenSach + "\nNguoi tra: " + tenNguoiTra +
+                  "\nTrang thai: Qua han nghiem trong\nHinh thuc: Can ghi bien ban phat");
+            soLuotTraMuon++;
+        }
+
+        tongLuotTra++;
+    }
+
+    // In thong ke cuoi ngay
+    alert(
+        "Thong ke cuoi ngay:\n" +
+        "Tong so luot tra sach: " + tongLuotTra + "\n" +
+        "So luot tra muon (>= 15 ngay): " + soLuotTraMuon
+    );
+
+    console.log("Tong luot tra:", tongLuotTra);
+    console.log("So luot tra muon:", soLuotTraMuon);
+</script>
+</body>
+</html>

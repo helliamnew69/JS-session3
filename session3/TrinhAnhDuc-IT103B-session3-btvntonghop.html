@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quan ly thu vien</title>
+</head>
+<body>
+<script>
+    /* ===== CHUC NANG DANG NHAP ===== */
+    const MAT_KHAU_DUNG = "admin123";
+    let soLanNhap = 0;
+    let dangNhapThanhCong = false;
+
+    while (soLanNhap < 3) {
+        let matKhau = prompt("Nhap mat khau:");
+
+        if (matKhau === MAT_KHAU_DUNG) {
+            console.log("Dang nhap thanh cong");
+            dangNhapThanhCong = true;
+            break;
+        } else {
+            soLanNhap++;
+            alert("Sai mat khau! Con " + (3 - soLanNhap) + " lan");
+        }
+    }
+
+    if (!dangNhapThanhCong) {
+        alert("He thong bi khoa");
+        throw new Error("Dung chuong trinh");
+    }
+
+    /* ===== MENU CHINH ===== */
+    while (true) {
+        let luaChon = prompt(
+            "Chon chuc nang:\n" +
+            "1 - Nhap lo sach moi\n" +
+            "2 - Ve so do ke sach\n" +
+            "3 - Thoat"
+        );
+
+        /* ===== CHUC NANG 1: NHAP LO SACH ===== */
+        if (luaChon === "1") {
+            let soCuon = parseInt(prompt("Ban muon nhap bao nhieu cuon sach?"));
+            let tongTien = 0;
+
+            for (let i = 1; i <= soCuon; i++) {
+                let giaTien = parseFloat(prompt("Nhap gia tien cuon sach thu " + i));
+
+                if (giaTien <= 0 || isNaN(giaTien)) {
+                    console.log("Gia tien khong hop le, bo qua cuon sach nay");
+                    continue;
+                }
+
+                tongTien += giaTien;
+            }
+
+            console.log("Tong gia tri nhap kho dot nay la: " + tongTien + " VND");
+        }
+
+        /* ===== CHUC NANG 2: VE SO DO KE SACH ===== */
+        else if (luaChon === "2") {
+            for (let khu = 1; khu <= 3; khu++) {
+                for (let ke = 1; ke <= 5; ke++) {
+
+                    if (khu === 2 && ke === 3) {
+                        console.log("Khu vuc 2 - Ke 3 (Dang sua chua)");
+                        continue;
+                    }
+
+                    console.log("Khu vuc " + khu + " - Ke " + ke);
+                }
+            }
+        }
+
+        /* ===== CHUC NANG 3: THOAT ===== */
+        else if (luaChon === "3") {
+            console.log("Hen gap lai!");
+            break;
+        }
+
+        /* ===== LUA CHON KHONG HOP LE ===== */
+        else {
+            alert("Lua chon khong hop le, vui long chon lai");
+        }
+    }
+</script>
+</body>
+</html>
